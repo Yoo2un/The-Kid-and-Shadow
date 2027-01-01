@@ -46,4 +46,15 @@ public class ShadowBody : MonoBehaviour
             line.SetPosition(i + 1, points[i]);
         }
     }
+
+    public bool IsTouching(Vector2 position, float distance)
+    {
+        foreach(Vector3 point in points)
+        {
+            if (Vector2.Distance(point, position) < distance)
+                return true;
+        }
+
+        return false;
+    }
 }

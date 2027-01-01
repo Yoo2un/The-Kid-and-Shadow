@@ -8,9 +8,16 @@ public class ShadowChase : MonoBehaviour
     [SerializeField] float wiggleSpeed = 4f;      // 구불거리는 빠르기
     [SerializeField] float closeDistance = 1.5f;  // 이 안에서는 덜 휘고 덮침
 
+    [SerializeField] float catchDistance = 0.37f;
+    
     float time;
-
+    ShadowBody body;
     Transform target;
+
+    private void Awake()
+    {
+        body = GetComponent<ShadowBody>();
+    }
 
     public void Init(Transform player)
     {
@@ -32,5 +39,12 @@ public class ShadowChase : MonoBehaviour
         dir = Quaternion.Euler(0, 0, angle) * dir;
 
         transform.position += (Vector3)(dir * speed * Time.deltaTime);
+
+        if (body.IsTouching(target.position, catchDistance))
+        {
+            Debug.Log("잡혔다!");
+            Time.timeScale = 0f;
+            enabled = false;
+        }
     }
 }
