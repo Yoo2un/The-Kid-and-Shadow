@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [RequireComponent (typeof(LineRenderer))]
 public class ShadowBody : MonoBehaviour
@@ -8,6 +9,9 @@ public class ShadowBody : MonoBehaviour
     [SerializeField] int maxPoints = 40;      // 최대 개수 (0.1 x 40 = 약 4칸)
     [SerializeField] float headWidth = 0.45f;
     [SerializeField] float tailWidth = 0.05f;
+
+    [SerializeField] Light2D[] bodyLights;
+    [SerializeField] int lightGap = 12;
 
     List<Vector3> points = new List<Vector3>();
     LineRenderer line;
@@ -45,6 +49,8 @@ public class ShadowBody : MonoBehaviour
         {
             line.SetPosition(i + 1, points[i]);
         }
+
+        MoveLights();
     }
 
     public bool IsTouching(Vector2 position, float distance)
@@ -56,5 +62,18 @@ public class ShadowBody : MonoBehaviour
         }
 
         return false;
+    }
+
+    void MoveLights()
+    {
+        for (int i = 0; i < bodyLights.Length; i++)
+        {
+            int index = (i + 1) * lightGap;
+            bool hasPoint = index < points.Count;
+
+            bodyLights[i].enabled = hasPoint;
+            if (hasPoint)
+                bodyLights[i].transform.position = points[index];
+        }
     }
 }
