@@ -27,7 +27,7 @@ public class LampManager : MonoBehaviour
 
             Lamp lamp = PickLamp();
             if (lamp == null) continue;
-            yield return StartCoroutine(lamp.LampRoutine());
+            yield return StartCoroutine(lamp.LampRoutine(player));
         }
     }
 

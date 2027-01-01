@@ -105,6 +105,7 @@ MonoBehaviour:
   blinkCount: 7
   blinkGap: 0.2
   onTime: 4.6
+  shadowPrefab: {fileID: 742845716644878764, guid: 47503cc56f36e6642854a28ebe609d65, type: 3}
 --- !u!1 &8148323162849843165
 GameObject:
   m_ObjectHideFlags: 0
