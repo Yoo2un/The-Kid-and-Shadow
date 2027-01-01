@@ -56,8 +56,7 @@ public class ShadowChase : MonoBehaviour
 
         if (!playerHide.IsHiding && body.IsTouching(target.position, catchDistance))
         {
-            Debug.Log("ÀâÇû´Ù!");
-            Time.timeScale = 0f;
+            GameManager.Instance.GameOver();
             enabled = false;
         }
     }
