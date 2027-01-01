@@ -9,7 +9,12 @@ public class ShadowChase : MonoBehaviour
     [SerializeField] float closeDistance = 1.5f;  // 이 안에서는 덜 휘고 덮침
 
     [SerializeField] float catchDistance = 0.37f;
-    
+
+    [SerializeField] float searchRadius = 2.2f;       // 플레이어 주변 몇 칸까지 뒤질지
+    [SerializeField] float searchSpeedRate = 0.55f;   // 뒤질 때는 느리게 (55%)
+
+    Vector2 goal;   // 지금 가려는 곳
+
     float time;
     ShadowBody body;
     Transform target;
@@ -22,6 +27,7 @@ public class ShadowChase : MonoBehaviour
     public void Init(Transform player)
     {
         target = player;
+        goal = player.position;
 
         time = Random.Range(0f, 10f);
 
@@ -32,15 +38,18 @@ public class ShadowChase : MonoBehaviour
     {
         if (target == null) return;
 
-        Vector2 toTarget = target.position - transform.position;
-        Vector2 dir = toTarget.normalized;
+        UpdateGoal();
+        float nowSpeed = playerHide.IsHiding ? speed * searchSpeedRate : speed;
+
+        Vector2 toGoal = goal - (Vector2)transform.position;
+        Vector2 dir = toGoal.normalized;
 
         time += Time.deltaTime * wiggleSpeed;
-        float near = Mathf.Clamp01(toTarget.magnitude / closeDistance); // 멀리 있으면 1, 가까울수록 0에 가까워짐 그래서 코앞에서는 거의 안 휨 곧장 덮침
-        float angle = Mathf.Sin(time) * wiggleAngle * near; // 구불거림을 위해서 사인함수 좌우 55도 사이를 오가면서 구불거림
+        float near = Mathf.Clamp01(toGoal.magnitude / closeDistance);
+        float angle = Mathf.Sin(time) * wiggleAngle * near;
         dir = Quaternion.Euler(0, 0, angle) * dir;
 
-        transform.position += (Vector3)(dir * speed * Time.deltaTime);
+        transform.position += (Vector3)(dir * nowSpeed * Time.deltaTime);
 
         if (!playerHide.IsHiding && body.IsTouching(target.position, catchDistance))
         {
@@ -48,5 +57,18 @@ public class ShadowChase : MonoBehaviour
             Time.timeScale = 0f;
             enabled = false;
         }
+    }
+
+    void UpdateGoal()
+    {
+        if (!playerHide.IsHiding)
+        {
+            goal = target.position;   // 보이면 플레이어한테로
+            return;
+        }
+
+        // 숨었으면, 도착할 때마다 근처의 다른 곳으로
+        if (Vector2.Distance(transform.position, goal) < 0.2f)
+            goal = (Vector2)target.position + Random.insideUnitCircle * searchRadius;
     }
 }
