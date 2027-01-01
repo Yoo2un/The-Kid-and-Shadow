@@ -13,7 +13,7 @@ public class ShadowChase : MonoBehaviour
     float time;
     ShadowBody body;
     Transform target;
-
+    PlayerHide playerHide;
     private void Awake()
     {
         body = GetComponent<ShadowBody>();
@@ -24,6 +24,8 @@ public class ShadowChase : MonoBehaviour
         target = player;
 
         time = Random.Range(0f, 10f);
+
+        playerHide = player.GetComponent<PlayerHide>();
     }
 
     private void Update()
@@ -40,7 +42,7 @@ public class ShadowChase : MonoBehaviour
 
         transform.position += (Vector3)(dir * speed * Time.deltaTime);
 
-        if (body.IsTouching(target.position, catchDistance))
+        if (!playerHide.IsHiding && body.IsTouching(target.position, catchDistance))
         {
             Debug.Log("ÀâÇû´Ù!");
             Time.timeScale = 0f;

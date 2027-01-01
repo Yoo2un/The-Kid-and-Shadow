@@ -8,12 +8,14 @@ public class PlayerMove : MonoBehaviour
 
     Rigidbody2D rb;
     Vector2 dir;
+    PlayerHide hide;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;        // 탑뷰라서 중력 없음
         rb.freezeRotation = true;    // 부딪혀도 안 돌게
+        hide = GetComponent<PlayerHide>();
     }
 
     void Update()
@@ -31,6 +33,11 @@ public class PlayerMove : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (hide.IsHiding)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         rb.linearVelocity = dir * speed;
     }
 }
