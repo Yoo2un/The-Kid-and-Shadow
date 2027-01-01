@@ -9,4 +9,9 @@ public class PlayerKeys : MonoBehaviour
         Count++;
         Debug.Log($"¿­¼è {Count}°³");
     }
+
+    public void ResetCount()
+    {
+        Count = 0;
+    }
 }

@@ -46,4 +46,11 @@ public class LampManager : MonoBehaviour
 
         return candidates[Random.Range(0, candidates.Count)];
     }
+
+    public void Restart()
+    {
+        StopAllCoroutines();
+        foreach (Lamp lamp in lamps) lamp.TurnOff();
+        StartCoroutine(PickRoutine());
+    }
 }
