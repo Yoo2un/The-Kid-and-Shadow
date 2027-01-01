@@ -9,16 +9,13 @@ public class Lamp : MonoBehaviour
     [SerializeField] float blinkGap = 0.2f;
     [SerializeField] float onTime = 4.6f;
 
-    private void Start()
+    void Awake()
     {
         lampLight.enabled = false;
-        StartCoroutine(LampRoutine());
     }
 
-    IEnumerator LampRoutine()
+    public IEnumerator LampRoutine()
     {
-        yield return new WaitForSeconds(2f); //2√  Ω¨∞Ì
-
         for (int i = 0; i  < blinkCount; i++) //7π¯¿Ã∏È (ƒ‘,≤˚,ƒ‘,≤˚,ƒ‘,≤˚,ƒ‘)
         {
             lampLight.enabled = !lampLight.enabled;
