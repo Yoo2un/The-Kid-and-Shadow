@@ -100,4 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65bf6079db047524181af5765f5f7f19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 3.25
+  speed: 4
+  wiggleAngle: 55
+  wiggleSpeed: 4
+  closeDistance: 1.5

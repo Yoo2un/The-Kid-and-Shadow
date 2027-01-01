@@ -34,5 +34,8 @@ public class Lamp : MonoBehaviour
         lampLight.enabled = false; // 다 했으면 다시 조명 끄기
     
         Destroy(shadow.gameObject);
+
+        //Destroy(shadow): 스크립트만 떼어내. 까만 동그라미는 그대로 남아서 그 자리에 멈춰 있어.
+        //Destroy(shadow.gameObject): 이 스크립트가 붙어 있는 오브젝트를 통째로 없애.
     }
 }
