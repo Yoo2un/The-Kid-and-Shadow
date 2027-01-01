@@ -13,6 +13,7 @@ public class PlayerHide : MonoBehaviour
     bool exhausted;   // ¼ûÀÌ Â÷¼­ ¸ø ¼û´Â »óÅÂ
 
     public bool IsHiding { get; private set; }
+    public float BreathRatio => breath / maxBreath;
 
     void Awake()
     {
