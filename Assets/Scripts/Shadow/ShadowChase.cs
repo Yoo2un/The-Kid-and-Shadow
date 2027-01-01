@@ -19,6 +19,9 @@ public class ShadowChase : MonoBehaviour
     ShadowBody body;
     Transform target;
     PlayerHide playerHide;
+
+    bool searching;   // 도착해서 뒤지는 중인지
+
     private void Awake()
     {
         body = GetComponent<ShadowBody>();
@@ -39,7 +42,7 @@ public class ShadowChase : MonoBehaviour
         if (target == null) return;
 
         UpdateGoal();
-        float nowSpeed = playerHide.IsHiding ? speed * searchSpeedRate : speed;
+        float nowSpeed = searching ? speed * searchSpeedRate : speed;
 
         Vector2 toGoal = goal - (Vector2)transform.position;
         Vector2 dir = toGoal.normalized;
@@ -63,12 +66,16 @@ public class ShadowChase : MonoBehaviour
     {
         if (!playerHide.IsHiding)
         {
+            searching = false;
             goal = target.position;   // 보이면 플레이어한테로
             return;
         }
 
         // 숨었으면, 도착할 때마다 근처의 다른 곳으로
         if (Vector2.Distance(transform.position, goal) < 0.2f)
+        {
+            searching = true;
             goal = (Vector2)target.position + Random.insideUnitCircle * searchRadius;
+        }
     }
 }
